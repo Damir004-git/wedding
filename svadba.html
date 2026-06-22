@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алина & Тимур — Wedding Invitation</title>
+<style>
+:root{--gold:#d4af37;--bg:#0d0d0d;--card:#171717;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;z-index:9999}
+.envelope{width:280px;height:180px;background:linear-gradient(135deg,#caa126,#f0d77a);position:relative;cursor:pointer;border-radius:8px}
+.flap{
+    position: absolute;
+    top: 0;
+    right: -6px;
+    width: 100%;
+    height: 90px;
+    background: #e6c861;
+    clip-path: polygon(0 0, 95% 0, 50% 100%);
+    transform-origin: top;
+    transition: 1s;
+}
+.open .flap{transform:rotateX(180deg)}
+#main{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600') center/cover}
+/* .p{
+    font-size: 25px;
+} */
+h1{font-size:72px;color:var(--gold)}
+.section{padding:80px 20px;max-width:1100px;margin:auto}
+.title{text-align:center;color:var(--gold);margin-bottom:30px}
+.timer{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.box{background:var(--card);padding:20px;border-radius:16px;min-width:110px;text-align:center}
+.box span{font-size:36px;color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.gallery img{width:100%;height:300px;object-fit:cover;border-radius:12px;cursor:pointer}
+iframe{width:100%;height:400px;border:0;border-radius:12px}
+form{display:flex;flex-direction:column;gap:12px;max-width:600px;margin:auto}
+input,select,textarea,button{padding:12px;border-radius:10px;border:1px solid #444}
+button{background:var(--gold);cursor:pointer}
+.music{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;z-index:1000}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center}
+.lightbox img{max-width:90%;max-height:90%}
+.petal{position:fixed;top:-20px;color:gold;pointer-events:none}
+.cursor{position:fixed;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,gold,transparent);pointer-events:none;transform:translate(-50%,-50%)}
+@media(max-width:768px){h1{font-size:48px}}
+</style>
+</head>
+<body>
+<div id="welcome">
+<div class="envelope" id="envelope"><div class="flap"></div></div>
+<p style="margin-top:20px">Нажмите на конверт 💌</p>
+</div>
+
+<audio id="music" loop><source src="perfect.mp3"></audio>
+<button class="music" id="musicBtn">🎵</button>
+
+<div id="main">
+<section class="hero">
+    <div>
+        <h2 class="p">Приглашение на свадьбу</h2>
+        <h1>Дамир & Нилуфар</h1>
+        <h3>25 июль 2026 • 17:00</h3>
+        <h1>Ресторан «Samir», Нукус</h1>
+    </div>
+</section>
+
+<section class="section">
+<h2 class="title">До свадьбы осталось</h2>
+<div class="timer">
+<div class="box"><span id="days">0</span><div>Дней</div></div>
+<div class="box"><span id="hours">0</span><div>Часов</div></div>
+<div class="box"><span id="minutes">0</span><div>Минут</div></div>
+<div class="box"><span id="seconds">0</span><div>Секунд</div></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="title">Наши моменты</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1200">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1200">
+</div>
+</section>
+
+<section class="section">
+<h2 class="title">Место проведения</h2>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2609.311007483111!2d59.60922967551402!3d42.477538327672306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41dd9b00696fb233%3A0x57ae555daf71edc2!2sSamir!5e1!3m2!1sru!2s!4v1782149795193!5m2!1sru!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<section class="section">
+    <form id="rsvp">
+        <input id="name" placeholder="Ваше имя" required>
+    
+        <select id="status" required>
+            <option>Буду присутствовать</option>
+            <option>Не смогу прийти</option>
+        </select>
+    
+        <textarea id="wish" placeholder="Пожелание"></textarea>
+    
+        <button type="submit">Отправить</button>
+    </form>
+<p id="msg" style="text-align:center;margin-top:15px"></p>
+</section>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lbimg"></div>
+<div class="cursor" id="cursor"></div>
+
+<script>
+const env=document.getElementById('envelope');
+const TOKEN = "8868422142:AAHCI7vlmyKQCIzwGNAFU-PXloV79BPqSXk";
+const CHAT_ID = "1101832520";
+
+document.getElementById("rsvp").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const status = document.getElementById("status").value;
+    const wish = document.getElementById("wish").value;
+
+    const text = `
+🎉 Новое RSVP
+
+👤 Имя: ${name}
+📌 Статус: ${status}
+💌 Пожелание: ${wish || "Нет"}
+`;
+
+    try {
+        await fetch(`https://api.telegram.org/bot8868422142:AAHCI7vlmyKQCIzwGNAFU-PXloV79BPqSXk/sendMessage`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: text
+            })
+        });
+
+        document.getElementById("msg").textContent =
+            "Спасибо! Ответ отправлен.";
+        e.target.reset();
+
+    } catch (error) {
+        document.getElementById("msg").textContent =
+            "Ошибка отправки.";
+    }
+});
+env.onclick=()=>{env.classList.add('open');setTimeout(()=>{welcome.style.display='none';main.style.display='block';},1000)};
+
+musicBtn.onclick=()=>{music.paused?music.play():music.pause()};
+
+const target=new Date('2026-07-25T17:00:00');
+setInterval(()=>{
+let d=target-new Date(); if(d<0)d=0;
+days.textContent=Math.floor(d/86400000);
+hours.textContent=Math.floor(d/3600000)%24;
+minutes.textContent=Math.floor(d/60000)%60;
+seconds.textContent=Math.floor(d/1000)%60;
+},1000);
+
+document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{lightbox.style.display='flex';lbimg.src=i.src});
+lightbox.onclick=()=>lightbox.style.display='none';
+
+setInterval(()=>{
+let p=document.createElement('div');
+p.className='petal'; p.textContent='✦';
+p.style.left=Math.random()*100+'vw';
+p.style.fontSize=(10+Math.random()*20)+'px';
+document.body.appendChild(p);
+let y=-20;
+let t=setInterval(()=>{y+=3;p.style.top=y+'px';if(y>innerHeight){clearInterval(t);p.remove();}},20);
+},500);
+
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+
+</script>
+</body>
+</html>
